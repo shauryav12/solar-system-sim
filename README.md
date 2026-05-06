@@ -29,3 +29,6 @@ python SolarSystemSim.py
 
 ## Images
 <img width="1995" height="1023" alt="Image" src="https://github.com/user-attachments/assets/d2673ffd-ae25-4052-baa7-ba692339f32c" />
+<img width="1993" height="1024" alt="Image" src="https://github.com/user-attachments/assets/5cb7ab41-9e49-4e50-bc2e-b03e892ae312" />
+<img width="1995" height="1018" alt="Image" src="https://github.com/user-attachments/assets/a285107f-7494-4856-9dcc-f1dacc392c4c" />
+<img width="1993" height="1024" alt="Image" src="https://github.com/user-attachments/assets/9b0d0717-c2e2-4c43-9255-25924b7e80b9" />
