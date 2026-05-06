@@ -1,0 +1,28 @@
+# Solar System Simulator
+
+A real-physics solar system simulator built in Python using Pygame.
+
+## Features
+- N-body gravitational simulation using Newton's law of universal gravitation
+- Real planetary masses, radii, and orbital mechanics
+- Hill radius calculations for the gravitational sphere of influence
+- 40+ celestial bodies: stars, planets, moons, dwarf planets, exoplanets
+- Custom UI engine with menus, buttons, and scrollable panels
+- Interactive zoom, pan, time control, and object placement
+
+## Physics Constants Used
+- Gravitational constant: G = 6.67 × 10⁻¹¹
+- Stefan-Boltzmann constant: 5.67 × 10⁻⁸
+- Speed of light: 299,792,458 m/s
+
+## How to Run
+pip install pygame numpy matplotlib
+python SolarSystemSim.py
+
+## Controls
+- Scroll: Zoom in/out
+- Middle click + drag: Pan camera
+- Arrow keys: Speed up/slow down time
+- Space: Pause
+- M: Object menu
+- ESC: Game menu
