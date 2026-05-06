@@ -25,12 +25,38 @@ class Entity:
         entities.append(self)
         self.screen = None
         self.info_menu = None
+        self.trail = []
+        self.trail_max = 300
 
     
     def create(self, screen, cam_x, cam_y, zoom):
         self.screen_x = (self.pos.x - cam_x) * zoom + 1000
         self.screen_y = (self.pos.y - cam_y) * zoom + 500
         self.screen = screen
+
+        # Trail recording and drawing (store world coords, convert at draw time)
+        self.trail.append((self.pos.x, self.pos.y))
+        if len(self.trail) > self.trail_max:
+            self.trail.pop(0)
+
+        show_trail = (isinstance(self, Planet) and planet_trail_vis) or (isinstance(self, Moon) and moon_trail_vis)
+        if show_trail and len(self.trail) > 1:
+            for i in range(1, len(self.trail)):
+                alpha = int(255 * (i / len(self.trail)))
+                if isinstance(self.color, tuple):
+                    trail_color = (
+                        min(255, int(self.color[0] * alpha / 255)),
+                        min(255, int(self.color[1] * alpha / 255)),
+                        min(255, int(self.color[2] * alpha / 255))
+                    )
+                else:
+                    trail_color = (alpha, alpha, alpha)
+                x1 = (self.trail[i-1][0] - cam_x) * zoom + 1000
+                y1 = (self.trail[i-1][1] - cam_y) * zoom + 500
+                x2 = (self.trail[i][0] - cam_x) * zoom + 1000
+                y2 = (self.trail[i][1] - cam_y) * zoom + 500
+                pygame.draw.line(screen, trail_color, (x1, y1), (x2, y2), 1)
+
         if self.isSelected and hasattr(self, "obj_menu"):
             pygame.draw.circle(screen, "white", (int(self.screen_x), int(self.screen_y)), self.radius*1.2*zoom, width=2)
             self.obj_menu.create(zoom)
@@ -141,6 +167,8 @@ class Moon(Entity):
 #----------------------------------------------------------------------------------
 background_stars = []
 obj_vis = False
+planet_trail_vis = True
+moon_trail_vis = True
 def initBackgroundStars(screen, numStars):
     num_background_stars = numStars
 
@@ -167,9 +195,21 @@ def delete_entity(obj):
 
     mini_menus[:] = [m for m in mini_menus if m.object != obj]
 
+def clear_trails():
+    for e in entities:
+        e.trail = []
+
 def toggle_obj_vis():
     global obj_vis
     obj_vis = not obj_vis
+
+def toggle_planet_trail():
+    global planet_trail_vis
+    planet_trail_vis = not planet_trail_vis
+
+def toggle_moon_trail():
+    global moon_trail_vis
+    moon_trail_vis = not moon_trail_vis
 
 def open_obj_info_menu(obj, screen):
     if not obj.info_menu:
@@ -177,4 +217,3 @@ def open_obj_info_menu(obj, screen):
         obj.info_menu = obj_info_menu
     obj.info_menu.rect.topright = screen.get_rect().topright
     obj.info_menu.vis = True
-
