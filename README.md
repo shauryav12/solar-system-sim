@@ -26,3 +26,6 @@ python SolarSystemSim.py
 - Space: Pause
 - M: Object menu
 - ESC: Game menu
+
+## Images
+<img width="1995" height="1023" alt="Image" src="https://github.com/user-attachments/assets/d2673ffd-ae25-4052-baa7-ba692339f32c" />
